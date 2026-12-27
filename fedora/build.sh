@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
-command -v go >/dev/null || { echo 'Instale Go: sudo dnf install golang' >&2; exit 1; }
+command -v go >/dev/null || { echo 'Instale Go: sudo dnf install golang (Fedora) ou sudo pacman -S --needed go (CachyOS)' >&2; exit 1; }
 case ${1:-build} in
   test)
     GOTOOLCHAIN=local go test ./...

@@ -9,7 +9,7 @@ mode=${3:-transmissao}
 [[ $discord_home =~ ^/[a-zA-Z0-9_./-]+$ && -d $discord_home ]] || { echo 'Pasta pessoal inválida ou com caracteres não suportados' >&2; exit 1; }
 [[ $mode == transmissao || $mode == completo ]] || { echo 'Modo inválido' >&2; exit 1; }
 [[ -x build/discord-golive-bypass ]] || { echo 'Execute ./fedora/build.sh primeiro' >&2; exit 1; }
-command -v wg >/dev/null || { echo 'Instale: sudo dnf install wireguard-tools iproute' >&2; exit 1; }
+command -v wg >/dev/null || { echo 'Instale: sudo dnf install wireguard-tools iproute (Fedora) ou sudo pacman -S --needed wireguard-tools iproute2 (CachyOS)' >&2; exit 1; }
 ./build/discord-golive-bypass --check --config "$conf" --home "$discord_home" --mode "$mode"
 # Changing the config while a service runs would leave it using the old peer.
 systemctl stop discord-golive-bypass.service 2>/dev/null || true
