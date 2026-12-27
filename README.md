@@ -1,10 +1,12 @@
 # Discord Go Live Bypass — Linux
 
-Adaptação para **Fedora 45** do [DiscordGoLiveBypass](https://github.com/thomassolcia/DiscordGoLiveBypass), com WireGuard nativo do Linux e inicialização automática pelo systemd.
+Adaptação para **CachyOS** e **Fedora 45** do [DiscordGoLiveBypass](https://github.com/thomassolcia/DiscordGoLiveBypass), com WireGuard nativo do Linux e inicialização automática pelo systemd.
 
 Encaminha os destinos necessários do Discord por uma VPN fora do Brasil. No modo padrão, acompanha os logs do cliente para incluir as conexões de transmissão de tela no túnel. O roteamento usa endereços IP e também pode afetar outros aplicativos que acessam os mesmos destinos.
 
-O funcionamento foi confirmado pelo usuário no Fedora 45 com uma configuração WireGuard da Proton VPN gratuita. Outras distribuições Linux ainda não foram validadas; os comandos deste tutorial são para Fedora tradicional, como Workstation e KDE. Fedora Atomic/Kinoite/Silverblue requer outro fluxo de instalação de pacotes no host.
+O funcionamento foi confirmado pelo usuário no Fedora 45 e no CachyOS (KDE Plasma, Wayland) com uma configuração WireGuard da Proton VPN gratuita. **No CachyOS**, faça a etapa 2 e siga o [guia do CachyOS](cachyos/README.md), que substitui as etapas 1, 3 e 6. Os demais comandos valem para as duas distribuições.
+
+Outras distribuições Linux ainda não foram validadas; as etapas 1, 3 e 6 abaixo são para Fedora tradicional, como Workstation e KDE. Fedora Atomic/Kinoite/Silverblue requer outro fluxo de instalação de pacotes no host.
 
 ## 1. Instalar as dependências e compilar
 
@@ -26,7 +28,7 @@ Você precisa de uma conta Proton VPN e de uma configuração WireGuard pessoal.
 
 1. Acesse [account.protonvpn.com](https://account.protonvpn.com) e entre na sua conta gratuita.
 2. Abra **Downloads → WireGuard configuration** (Configuração WireGuard).
-3. Dê um nome à configuração, como `discord-fedora`.
+3. Dê um nome à configuração, como `discord-linux`.
 4. Em **Platform**, escolha **Linux**.
 5. Mantenha as opções padrão. No plano gratuito, a opção VPN disponível é **VPN Accelerator**.
 6. Escolha um servidor gratuito fora do Brasil, identificado como **FREE**, entre os disponíveis na conta.
@@ -64,7 +66,7 @@ Depois da instalação:
 2. Abra o Discord pelo atalho habitual.
 3. Entre novamente na chamada e teste a transmissão de tela.
 
-**Não é necessário executar o comando a cada reinicialização.** O serviço inicia automaticamente com o Fedora. No dia a dia, basta abrir o Discord. Uma chamada já aberta pode precisar ser encerrada e iniciada novamente após ativar ou trocar o modo.
+**Não é necessário executar o comando a cada reinicialização.** O serviço inicia automaticamente com o sistema. No dia a dia, basta abrir o Discord. Uma chamada já aberta pode precisar ser encerrada e iniciada novamente após ativar ou trocar o modo.
 
 ## 4. Conferir, desativar e reativar
 
